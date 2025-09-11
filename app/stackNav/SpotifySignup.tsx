@@ -1,13 +1,29 @@
-import React from 'react';
+import { Link, useRouter } from 'expo-router';
+import React, { useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 interface Props {}
 
-const SpotifySignUpPage: React.FC<Props> = () => {
+const SpotifySignUpPage: React.FC = () => {
+  const router = useRouter();
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSignUp = () => {
+    if (!name || !email || !password) {
+      alert('Please fill all fields');
+      return;
+    }
+
+    router.push('../SpotifyLogin');
+  };
+
   return (
     <View style={styles.container}>
       <Image
-        source={require('@/assets/images/spotifyTransparentGreen.png')} // Use the Spotify logo
+        source={require('@/assets/images/spotifyTransparentGreen.png')}
         style={styles.logo}
       />
 
@@ -16,6 +32,8 @@ const SpotifySignUpPage: React.FC<Props> = () => {
         <TextInput
           style={styles.input}
           placeholder="Full Name"
+          value={name}
+          onChangeText={setName}
           autoCapitalize="words"
           placeholderTextColor="#B3B3B3"
         />
@@ -24,6 +42,8 @@ const SpotifySignUpPage: React.FC<Props> = () => {
         <TextInput
           style={styles.input}
           placeholder="Email address"
+          value={email}
+          onChangeText={setEmail}
           autoCapitalize="none"
           placeholderTextColor="#B3B3B3"
         />
@@ -33,20 +53,23 @@ const SpotifySignUpPage: React.FC<Props> = () => {
           style={styles.input}
           placeholder="Password"
           secureTextEntry
+          value={password}
+          onChangeText={setPassword}
           placeholderTextColor="#B3B3B3"
         />
 
         {/* Sign Up Button */}
-        <TouchableOpacity style={styles.signUpButton}>
+        <TouchableOpacity style={styles.signUpButton} onPress={handleSignUp}>
           <Text style={styles.signUpButtonText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.login}>
         <Text style={styles.loginTextNormal}>Already have an account?</Text>
-        <TouchableOpacity>
+        {/*Link for navigating back to login page */}
+        <Link href="../SpotifyLogin">
           <Text style={styles.loginText}>Log In</Text>
-        </TouchableOpacity>
+        </Link>
       </View>
     </View>
   );
@@ -57,7 +80,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#191414',  // Spotify dark background
+    backgroundColor: '#191414',
   },
   logo: {
     width: 120,
@@ -66,9 +89,9 @@ const styles = StyleSheet.create({
     borderRadius: 60,
   },
   socialButtons: {
-    flexDirection: 'row',  // Arrange buttons in a row
+    flexDirection: 'row',
     justifyContent: 'space-around',
-    width: '80%',  // Limit the width to avoid stretching
+    width: '80%',
     marginBottom: 20,
   },
   button: {
@@ -81,20 +104,20 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   facebookButton: {
-    backgroundColor: '#3b5998',  // Facebook Blue
+    backgroundColor: '#3b5998',
   },
   googleButton: {
-    backgroundColor: '#FFFFFF',  // Google White
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#B3B3B3',
   },
   appleButton: {
-    backgroundColor: '#333333',  // Apple Black
+    backgroundColor: '#333333',
   },
   icon: {
     width: 40,
     height: 40,
-    resizeMode: 'contain',  // Ensure the icon fits within the button
+    resizeMode: 'contain',
   },
   form: {
     marginBottom: 20,
@@ -111,7 +134,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   signUpButton: {
-    backgroundColor: '#1DB954',  // Spotify Green
+    backgroundColor: '#1DB954',
     padding: 12,
     borderRadius: 30,
     width: 250,
@@ -129,7 +152,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   loginText: {
-    color: '#1DB954',  // Spotify Green for login link
+    color: '#1DB954',
     fontSize: 16,
     marginLeft: 5,
   },

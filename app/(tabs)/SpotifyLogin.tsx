@@ -1,8 +1,24 @@
-import React from 'react';
+import { Link, useRouter } from 'expo-router';
+import React, { useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
 interface Props {}
 
 const SpotifyLoginPage: React.FC<Props> = () => {
+  const router = useRouter();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = () => {
+    if (!email || !password) {
+      alert('Please enter both email and password');
+      return;
+    }
+
+    router.push('../stackNav/SpotifyProfile');
+  };
+
   return (
     <View style={styles.container}>
       <Image
@@ -14,19 +30,26 @@ const SpotifyLoginPage: React.FC<Props> = () => {
         <TextInput
           style={styles.input}
           placeholder="Email address"
+          value={email}
+          onChangeText={setEmail}
           autoCapitalize="none"
-          placeholderTextColor="#B3B3B3"  // Using Spotify's gray for placeholder
+          placeholderTextColor="#B3B3B3"
         />
+
         <TextInput
           style={styles.input}
           placeholder="Password"
           secureTextEntry
-          placeholderTextColor="#B3B3B3"  // Using Spotify's gray for placeholder
+          value={password}
+          onChangeText={setPassword}
+          placeholderTextColor="#B3B3B3"
         />
+
         <TouchableOpacity>
           <Text style={styles.forgotPassword}>Forgot Password?</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.loginButton}>
+
+        <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
           <Text style={styles.loginButtonText}>Log in</Text>
         </TouchableOpacity>
       </View>
@@ -35,7 +58,7 @@ const SpotifyLoginPage: React.FC<Props> = () => {
         {/* Facebook Button */}
         <TouchableOpacity style={[styles.button, styles.facebookButton]}>
           <Image
-            source={require('@/assets/images/facebook-logo.png')}  // Add the Facebook logo in your assets
+            source={require('@/assets/images/facebook-logo.png')}
             style={styles.icon}
           />
         </TouchableOpacity>
@@ -43,7 +66,7 @@ const SpotifyLoginPage: React.FC<Props> = () => {
         {/* Google Button */}
         <TouchableOpacity style={[styles.button, styles.googleButton]}>
           <Image
-            source={require('@/assets/images/google-logo.png')}  // Add the Google logo in your assets
+            source={require('@/assets/images/google-logo.png')}
             style={styles.icon}
           />
         </TouchableOpacity>
@@ -51,7 +74,7 @@ const SpotifyLoginPage: React.FC<Props> = () => {
         {/* Apple Button */}
         <TouchableOpacity style={[styles.button, styles.appleButton]}>
           <Image
-            source={require('@/assets/images/apple-logo.png')}  // Add the Apple logo in your assets
+            source={require('@/assets/images/apple-logo.png')}
             style={styles.icon}
           />
         </TouchableOpacity>
@@ -59,9 +82,10 @@ const SpotifyLoginPage: React.FC<Props> = () => {
 
       <View style={styles.signup}>
         <Text style={styles.signupTextNormal}>Don't have an account?</Text>
-        <TouchableOpacity>
+        {/* Link for navigating to sign-up page */}
+        <Link href="../stackNav/SpotifySignup">
           <Text style={styles.signupText}>Sign up</Text>
-        </TouchableOpacity>
+        </Link>
       </View>
     </View>
   );
@@ -72,7 +96,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#191414',  // Spotify's dark background
+    backgroundColor: '#191414',
   },
   logo: {
     width: 120,
@@ -81,9 +105,9 @@ const styles = StyleSheet.create({
     borderRadius: 60,
   },
   socialButtons: {
-    flexDirection: 'row',  // Arrange buttons in a row
-    justifyContent: 'space-around',  // Space the buttons evenly
-    width: '70%',  // Limit the width to avoid stretching
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '70%',
     marginBottom: 20,
   },
   button: {
@@ -93,23 +117,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     margin: 5,
-    backgroundColor: 'transparent',  // Transparent background for the buttons
+    backgroundColor: 'transparent',
   },
   facebookButton: {
-    backgroundColor: '#3b5998',  // Facebook Blue
+    backgroundColor: '#3b5998',
   },
   googleButton: {
-    backgroundColor: '#FFFFFF',  // White for Google
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#B3B3B3',  // Spotify gray for border
+    borderColor: '#B3B3B3',
   },
   appleButton: {
-    backgroundColor: '#333333',  // Apple Black
+    backgroundColor: '#333333',
   },
   icon: {
     width: 40,
     height: 40,
-    resizeMode: 'contain',  // Ensure the icon fits well within the circular button
+    resizeMode: 'contain',
   },
   emailLogin: {
     marginBottom: 40,
@@ -117,13 +141,13 @@ const styles = StyleSheet.create({
   input: {
     width: 250,
     height: 40,
-    borderColor: '#B3B3B3',  // Spotify gray for border
+    borderColor: '#B3B3B3',
     borderWidth: 1,
     padding: 10,
     marginBottom: 10,
-    backgroundColor: '#1C1C1C',  // Slightly darker background for inputs
+    backgroundColor: '#1C1C1C',
     borderRadius: 5,
-    color: '#FFFFFF',  // Text color is white
+    color: '#FFFFFF',
   },
   forgotPassword: {
     color: '#1DB954',
